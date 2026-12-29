@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin — John Lloyd Canoy</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/admin.js" defer></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header admin-header">
+      <a class="wordmark" href="/"><span class="wordmark-mark">J</span> JOHN LLOYD CANOY</a>
+      <a class="back-link" href="/">← Back to portfolio</a>
+    </header>
+    <main class="admin-main shell">
+      <section id="login-panel" class="login-panel">
+        <span class="section-index">PRIVATE WORKSPACE</span>
+        <h1>Your work,<br><span class="serif-accent">in progress.</span></h1>
+        <p>Sign in to publish a new idea or check in on your portfolio.</p>
+        <form id="login-form" class="admin-form">
+          <input name="username" type="text" autocomplete="username" value="admin" hidden>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="contact-button" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="login-message" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="dashboard" class="dashboard" hidden>
+        <div class="dashboard-heading">
+          <div><span class="section-index">PRIVATE WORKSPACE</span><h1>Good to see you<span class="heading-period">.</span></h1></div>
+          <button class="button-quiet" id="logout-button" type="button">Sign out ↗</button>
+        </div>
+        <section class="analytics-panel" aria-labelledby="analytics-heading">
+          <div class="panel-heading"><div><span class="section-index">A QUICK LOOK</span><h2 id="analytics-heading">Your visitors</h2></div><span class="section-aside">PAGE VIEWS · UTC</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span>ALL-TIME VIEWS</span><strong id="total-views">—</strong></article>
+            <article class="stat-card"><span>LAST 7 DAYS</span><strong id="week-views">—</strong></article>
+            <article class="stat-card"><span>MOST-VIEWED PAGE</span><strong id="top-page">—</strong></article>
+          </div>
+          <div class="daily-views" id="daily-views" aria-label="Daily page views for the last seven days"></div>
+        </section>
+        <section class="publish-panel">
+          <div class="panel-heading"><div><span class="section-index">PUT IT OUT THERE</span><h2>Publish something</h2></div></div>
+          <form id="content-form" class="admin-form publish-form">
+            <label for="content-type">What are you sharing?</label>
+            <select id="content-type" name="type">
+              <option value="project">Project</option>
+              <option value="video">Video</option>
+              <option value="article">Article</option>
+              <option value="bio">About / bio</option>
+            </select>
+            <label for="content-title">Title</label>
+            <input id="content-title" name="title" maxlength="120" required>
+            <label for="content-body">Description</label>
+            <textarea id="content-body" name="body" maxlength="2000" rows="4" required></textarea>
+            <label for="content-url">Link <span class="optional-label">OPTIONAL · HTTP(S)</span></label>
+            <input id="content-url" name="url" type="url" placeholder="https://">
+            <label class="checkbox-label" id="featured-label"><input id="content-featured" name="featured" type="checkbox"> Feature this project on the home page</label>
+            <button class="contact-button" type="submit">Publish now <span aria-hidden="true">↗</span></button>
+            <p class="form-message" id="publish-message" role="status"></p>
+          </form>
+        </section>
+        <section class="manage-panel">
+          <div class="panel-heading"><div><span class="section-index">YOUR LIBRARY</span><h2>Published content</h2></div></div>
+          <div class="manage-list" id="manage-list"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer shell"><a class="wordmark" href="/"><span class="wordmark-mark">J</span> JOHN LLOYD CANOY</a><span>PRIVATE WORKSPACE</span></footer>
+  </body>
+</html>
