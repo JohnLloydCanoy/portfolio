@@ -147,6 +147,8 @@ function createServer({ dataDir = process.env.DATA_DIR || path.join(__dirname, "
     }
 
     const sessions = new Map();
+    const passwordSalt = crypto.randomBytes(16);
+    const expectedPasswordHash = adminPassword ? crypto.scryptSync(adminPassword, passwordSalt, 64) : null;
     let writeQueue = Promise.resolve();
     const persist = () => {
       writeQueue = writeQueue.catch(() => {}).then(async () => {
@@ -184,10 +186,10 @@ function createServer({ dataDir = process.env.DATA_DIR || path.join(__dirname, "
 
         if (request.method === "POST" && pathname === "/api/login") {
           const input = await readJson(request);
-          if (!adminPassword) return jsonResponse(response, 503, { error: "Admin access is not configured" });
-          const submitted = crypto.createHash("sha256").update(String(input.password || "")).digest();
-          const expected = crypto.createHash("sha256").update(adminPassword).digest();
-          if (!crypto.timingSafeEqual(submitted, expected)) {
+          if (!expectedPasswordHash) return jsonResponse(response, 503, { error: "Admin access is not configured" });
+          const submittedPassword = typeof input.password === "string" ? input.password : "";
+          const submittedHash = crypto.scryptSync(submittedPassword, passwordSalt, 64);
+          if (!crypto.timingSafeEqual(submittedHash, expectedPasswordHash)) {
             return jsonResponse(response, 401, { error: "Incorrect password" });
           }
           const token = crypto.randomBytes(32).toString("base64url");
