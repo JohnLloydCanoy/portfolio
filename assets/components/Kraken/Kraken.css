@@ -1,0 +1,43 @@
+.kraken {
+  display: inline-block;
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+  overflow: visible;
+}
+
+.kraken--animated {
+  animation: kraken-bob 3.2s steps(4, end) infinite;
+}
+
+.kraken--animated .kraken__tentacle {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: kraken-sway 3.2s steps(3, end) infinite;
+}
+
+@keyframes kraken-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes kraken-sway {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(196, 60, 71, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 1.5px rgba(196, 60, 71, 0.45));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kraken--animated,
+  .kraken--animated .kraken__tentacle {
+    animation: none;
+  }
+}
